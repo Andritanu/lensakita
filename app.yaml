@@ -1,0 +1,10 @@
+kind: wasmer.io/App.v0
+name: lensakita
+owner: wandritanu
+package: .
+scaling:
+  mode: single_concurrency
+env:
+  APP_ENV: production
+  APP_DEBUG: "false"
+  LOG_CHANNEL: stderr

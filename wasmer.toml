@@ -1,0 +1,19 @@
+[package]
+name = "wandritanu/lensakita"
+version = "0.1.1"
+description = "LensaKita - Sistem Penyewaan Kamera dan Alat Fotografi"
+entrypoint = "run"
+
+[dependencies]
+"php/php" = "^8.3"
+
+[fs]
+"/app" = "."
+
+[[command]]
+name = "run"
+module = "php/php:php"
+runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["-t", "/app/public", "-S", "0.0.0.0:8080", "/app/server.php", "-d", "memory_limit=256M", "-d", "max_execution_time=60", "-d", "display_errors=0"]
